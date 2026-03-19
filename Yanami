@@ -1,0 +1,24 @@
+- Fake Hero``` Name + Aura
+lo cal player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+
+-- Billboard (Fake hero)
+local bill = Instance.new("BillboardGui")
+bill.Size = UDim2.new(0,200,0,50)
+bill.Adornee = char:WaitForChild("Head")
+bill.AlwaysOnTop = true
+bill.Parent = char
+
+local text = Instance.new("TextLabel")
+text.Size = UDim2.new(1,0,1,0)
+text.Text = " ULTRA HERO "
+text.TextColor3 = Color3.fromRGB(255,0,0)
+text.BackgroundTransparency = 1
+text.Parent = bill
+
+-- Aura effect
+local light = Instance.new("PointLight")
+light.Color = Color3.fromRGB(255,0,0)
+light.Brightness = 5
+light.Range = 10
+light.Parent = char:WaitForChild("HumanoidRootPart")
